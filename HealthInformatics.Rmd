@@ -1,0 +1,315 @@
+---
+title:  "Data Science of Health Informatics"
+subtitle:  "Healthcare Interoperability and Influenza"
+author: "Charles A. Hulebak"
+header-includes:
+- \usepackage{titling}
+- \pretitle{\begin{center}\LARGE\includegraphics[width=4in]{images/01.jpg}
+- \posttitle{\end{center}}\\[\bigskipamount]}
+output:
+  pdf_document:
+    citation_package: natbib
+    df_print: kable
+    fig_crop: no
+    latex_engine: xelatex
+    number_sections: no
+    toc: yes
+    toc_depth: 3
+  html_document:
+    df_print: paged
+    number_sections: no
+    toc: yes
+    toc_depth: 3
+    toc_float: yes
+    theme: simplex
+  word_document: default
+geometry:
+- top=2.5cm
+- bottom=2.5cm
+- left=2.5cm
+- right=2.5cm
+- heightrounded
+highlight-style: haddock
+linkcolor: blue
+mainfont: Arial
+fontsize: 11pt
+sansfont: Verdana
+documentclass: report
+urlcolor: blue
+theme: journal
+---
+```{r setup, include=FALSE, echo=FALSE}
+knitr::opts_chunk$set #(echo = TRUE)
+```
+
+```{r warning=TRUE, message=FALSE, out.width='75%', fig.align = 'center', echo=FALSE}
+# HTML version
+knitr::include_graphics("images/01.png", dpi = 150)
+```
+
+# Executive Summary
+
+Health informatics is a critical domain enabling the extraction of actionable insights from complex healthcare data. This report highlights the importance of healthcare information systems, interoperability, and the application of data science in managing public health issues such as influenza. It provides a comprehensive overview of:
+
+* Healthcare Information Systems and Standards
+* National Healthcare Data and Forecasting
+* Data Science Methodologies Applied to Influenza
+
+## Introduction
+
+In health informatics, the primary goal is to use data science methodologies to derive actionable insights from diverse healthcare datasets. The analysis of public health data helps forecast healthcare burdens, enabling more efficient resource allocation and better patient outcomes. This report explores key areas of healthcare data science, including systems, standards, and the methodologies used to analyze healthcare data, with a focus on influenza as a case study.^1^
+
+# Healthcare Information Systems and Interoperability
+## Healthcare Information Systems
+
+Health information systems (HIS) are essential for managing and exchanging patient data securely and efficiently. These systems must comply with stringent privacy and security standards to protect sensitive health information. Key legislation such as HIPAA in the U.S. and the GDPR in the European Union set the framework for these standards, ensuring the safe exchange of patient data across healthcare systems.
+
+## Interoperability in Healthcare
+
+Interoperability ensures that data can be shared seamlessly between healthcare systems. This includes ensuring systems can exchange data securely, using standard formats and codification models. Successful interoperability requires robust privacy, security, and operational standards. In the U.S., healthcare systems often rely on standards such as FHIR (Fast Healthcare Interoperability Resources) and HL7 for messaging and data exchange.^1^
+
+## Key Regulations
+
+* HIPAA: Protects sensitive health information in the U.S.
+* GDPR: Protects personal data and privacy within the EU.
+
+# Healthcare Standards
+
+Healthcare standards are developed to ensure consistency and accuracy in healthcare data exchange. These standards are established by Standards Development Organizations (SDOs) and are often accredited by the American National Standards Institute (ANSI). The goal is to provide a unified framework for exchanging information securely and efficiently.
+
+## Categories of Healthcare Standards
+
+1. Privacy and Security: e.g., HIPAA, FERPA, GDPR
+2. Data Exchange and Transport: e.g., FHIR, DICOM
+3. Content Standards: e.g., C-CDA, HL7
+4. Terminology Standards: e.g., ICD-10, SNOMED, CPT
+
+These standards are developed in collaboration with a wide range of stakeholders, including healthcare providers, insurance organizations, and technical experts.
+
+## Examples of Key Standards
+
+* FHIR: Used for secure patient data exchange.
+* C-CDA: Used for clinical document exchange.
+* ICD-10: Standard coding for diseases and conditions.
+
+```{r warning=FALSE, message=FALSE, out.width='100%', fig.align = 'center', echo=FALSE}
+knitr::include_graphics("images/02.png", dpi = 150)
+```
+
+# Analyzing Healthcare Data for Public Health Insights
+## The Burden of Influenza
+
+Influenza is a seasonal respiratory illness that can lead to significant public health and economic challenges. The CDC estimates that between 2010 and 2020, influenza resulted in:
+
+* 9 to 41 million illnesses
+* 140,000 to 710,000 hospitalizations
+* 12,000 to 52,000 deaths
+
+Influenza's economic impact on healthcare systems is profound, with direct and indirect costs reaching billions annually.
+
+## Economic Impact of Influenza
+
+A 2015 study on the U.S. healthcare system revealed the following economic burden:
+
+* Total economic burden: $11.2 billion ($6.3–$25.3 billion)
+* Direct medical costs: $3.2 billion
+* Indirect costs: $8.0 billion
+
+These costs highlight the significance of influenza management and the value of predictive analytics in minimizing future impacts.
+
+*  Total economic burden of influenza to the healthcare system:  $11.2 billion ($6.3-$25.3 billion)
+*  Direct medical costs:  $3.2 billion ($1.5-$11.7 billion)
+*  Indirect costs:  $8.0 billion ($4.8-$13.6 billion)
+
+## Using Data Science and Analytics to Query and Process Datasets
+
+There is an abundant amount of healthcare data available for analysis, however the most challenging aspect is to align the objective with data sources, followed by representing that information as correctly as possible.  The ability to analyze data provides the ability for healthcare systems to operate more efficiently for current and future requirements.  This data science and analysis process seeks to determine the overall annual impact associated with influenza in association to individual cost, healthcare system (hospital of analysis) financial cost, and mortality rate in 2020. 
+
+# Data Science and Forecasting Healthcare Impact
+## Data Sources
+
+To forecast the impact of influenza on healthcare systems, several datasets are utilized, including:
+
+*  U.S. Census Bureau: Provides population data.
+*  CDC (ILINet): Tracks influenza-like illness (ILI) reports from healthcare providers across the U.S.
+*  NIH/NLM: Supplies economic data related to healthcare costs.
+
+## Data Preparation and Sampling
+
+Data preparation involves cleaning and structuring datasets for analysis. For influenza analysis, this includes using ICD-10 codes to categorize cases and assess outcomes. Sampling is performed based on specific age groups and other risk factors, with data aggregated across various regions.
+
+**Examples of variables that healthcare administrators can code for influenza include:**^2^
+```{r warning=FALSE, message=FALSE, out.width='100%', fig.align = 'center', echo=FALSE}
+knitr::include_graphics("images/03.png", dpi = 150)
+```
+
+**Querying Data**
+```{r warning=FALSE, message=FALSE, out.width='100%', fig.align = 'center', echo=FALSE}
+knitr::include_graphics("images/04.png", dpi = 150)
+```
+
+# Using Data Science for Healthcare Forecasting
+## Querying and Processing Data
+
+The process of querying healthcare data involves using various tools such as SAS, R, and Excel. These tools enable the creation of analytical models to forecast healthcare outcomes, such as:
+
+* Risk of hospitalization for influenza
+* Cost per patient and overall healthcare burden
+* Mortality rates for influenza patients
+
+## Example Results
+
+* Risk of admission: 0.8 per 100,000 population
+* Total number of hospital admissions: 49,906 (based on a 200,000 catchment population)
+* Hospital costs: $27,083,944 (for flu-related admissions)
+* In-hospital mortality rate: 0.107%
+
+These estimates allow healthcare systems to anticipate demand and allocate resources more effectively.
+
+**Journalism table:**
+```{r warning=FALSE, message=FALSE, out.width='100%', fig.align = 'center', echo=FALSE}
+knitr::include_graphics("images/05.png", dpi = 150)
+```
+
+```{r warning=FALSE, message=FALSE, out.width='70%', fig.align = 'center', echo=FALSE}
+knitr::include_graphics("images/06.png", dpi = 150)
+```
+
+# Data Science Trends 2021-2024^9^
+```{r warning=FALSE, message=FALSE, out.width='70%', fig.align = 'center', echo=FALSE}
+# Load necessary libraries
+library(dplyr)
+library(ggplot2)
+library(readr)
+
+# Load the CSV files
+influenza_2021_2022 <- read.csv("data/2021-2022 Influenza Season.csv")
+influenza_2022_2023 <- read.csv("data/2022-2023 Influenza Season.csv")
+influenza_2023_2024 <- read.csv("data/2023-2024 Influenza Season.csv")
+
+# Inspect the first few rows to understand the structure of the data
+head(influenza_2021_2022)
+head(influenza_2022_2023)
+head(influenza_2023_2024)
+```
+```{r warning=FALSE, message=FALSE, out.width='70%', fig.align = 'center', echo=FALSE}
+# Ensure that data has a consistent format (flip axis for the 2021-2022 data if needed)
+# Example: let's say the data for 2021-2022 is transposed
+# influenza_2021_2022 <- t(influenza_2021_2022)
+influenza_2021_2022 <- as.data.frame(influenza_2021_2022)
+colnames(influenza_2021_2022) <- c("Week", "ILI_Rate", "Hospitalization_Rate", "Mortality_Rate")
+influenza_2021_2022$Season <- "2021-2022"
+
+# Similarly, ensure the other datasets are formatted the same
+influenza_2022_2023 <- as.data.frame(influenza_2022_2023)
+colnames(influenza_2022_2023) <- c("Week", "ILI_Rate", "Hospitalization_Rate", "Mortality_Rate")
+influenza_2022_2023$Season <- "2022-2023"
+
+influenza_2023_2024 <- as.data.frame(influenza_2023_2024)
+colnames(influenza_2023_2024) <- c("Week", "ILI_Rate", "Hospitalization_Rate", "Mortality_Rate")
+influenza_2023_2024$Season <- "2023-2024"
+```
+
+```{r warning=FALSE, message=FALSE, out.width='70%', fig.align = 'center', echo=FALSE}
+# Combine all the data into one dataset
+# Ensure that all relevant columns are numeric before combining
+influenza_2021_2022$ILI_Rate <- as.numeric(influenza_2021_2022$ILI_Rate)
+influenza_2021_2022$Hospitalization_Rate <- as.numeric(influenza_2021_2022$Hospitalization_Rate)
+influenza_2021_2022$Mortality_Rate <- as.numeric(influenza_2021_2022$Mortality_Rate)
+
+influenza_2022_2023$ILI_Rate <- as.numeric(influenza_2022_2023$ILI_Rate)
+influenza_2022_2023$Hospitalization_Rate <- as.numeric(influenza_2022_2023$Hospitalization_Rate)
+influenza_2022_2023$Mortality_Rate <- as.numeric(influenza_2022_2023$Mortality_Rate)
+
+influenza_2023_2024$ILI_Rate <- as.numeric(influenza_2023_2024$ILI_Rate)
+influenza_2023_2024$Hospitalization_Rate <- as.numeric(influenza_2023_2024$Hospitalization_Rate)
+influenza_2023_2024$Mortality_Rate <- as.numeric(influenza_2023_2024$Mortality_Rate)
+
+# Combine all the data into one dataset
+influenza_data <- bind_rows(influenza_2021_2022, influenza_2022_2023, influenza_2023_2024)
+
+# View the combined data
+head(influenza_data)
+```
+
+**ILI Rate Trends Across Seasons**
+```{r warning=FALSE, message=FALSE, out.width='70%', fig.align = 'center', echo=FALSE}
+# Load necessary libraries
+library(ggplot2)
+library(dplyr)
+
+# Plot 1: ILI Rate Trends Across Seasons
+ggplot(influenza_data, aes(x = Week)) +
+  # Plot for ILI Rate
+  geom_point(aes(y = ILI_Rate, color = Season), size = 2, shape = 19) +
+  geom_line(aes(y = ILI_Rate, color = Season)) +
+  # Title and labels
+  labs(title = "Trends in ILI, Hospitalization, and Mortality Rates by Week",
+       x = "Week",
+       y = "Rate (%)") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate x-axis labels
+        legend.title = element_blank(),
+        legend.position = "bottom") +
+  facet_wrap(~ Season, scales = "free_y") +  # Create separate plots for each season
+  scale_y_continuous(labels = scales::percent_format(scale = 1))  # Format y-axis as percentage
+```
+**ILI Rate Trends-Hospitalization**
+```{r warning=FALSE, message=FALSE, out.width='70%', fig.align = 'center', echo=FALSE}
+# Plot: Trends in Hospitalization Rate by Week for Each Season
+ggplot(influenza_data, aes(x = Week)) +
+  # Plot for Hospitalization Rate
+  geom_point(aes(y = Hospitalization_Rate, color = Season), size = 2, shape = 19) +
+  geom_line(aes(y = Hospitalization_Rate, color = Season)) +
+  # Title and labels
+  labs(title = "Trends in Hospitalization Rate by Week",
+       x = "Week",
+       y = "Hospitalization Rate (%)") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate x-axis labels
+        legend.title = element_blank(),
+        legend.position = "bottom") +
+  facet_wrap(~ Season, scales = "free_y") +  # Separate plots by season
+  scale_y_continuous(labels = scales::percent_format(scale = 1))  # Format y-axis as percentage
+```
+**ILI Rate Trends-Mortality Rate**
+```{r warning=FALSE, message=FALSE, out.width='70%', fig.align = 'center', echo=FALSE}
+# Plot: Trends in Mortality Rate by Week for Each Season
+ggplot(influenza_data, aes(x = Week)) +
+  # Plot for Mortality Rate
+  geom_point(aes(y = Mortality_Rate, color = Season), size = 2, shape = 19) +
+  geom_line(aes(y = Mortality_Rate, color = Season)) +
+  # Title and labels
+  labs(title = "Trends in Mortality Rate by Week",
+       x = "Week",
+       y = "Mortality Rate (%)") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),  # Rotate x-axis labels
+        legend.title = element_blank(),
+        legend.position = "bottom") +
+  facet_wrap(~ Season, scales = "free_y") +  # Separate plots by season
+  scale_y_continuous(labels = scales::percent_format(scale = 1))  # Format y-axis as percentage
+```
+
+```{r warning=FALSE, message=FALSE, out.width='70%', fig.align = 'center', echo=FALSE}
+# pdf version
+# install.packages("pagedown")
+# library(pagedown)
+# chrome_print("HealthInformatics.html")
+
+# pandoc
+# render("HealthInformatics_v4.Rmd", output_format = "pdf_document")
+```
+
+# Conclusion
+This report demonstrates how the integration of healthcare information systems, interoperability standards, and data science can significantly improve healthcare forecasting. By analyzing datasets related to influenza, we can estimate both the financial and health impacts of the disease on the U.S. healthcare system.
+
+While the current analysis provides valuable insights, future work can enhance accuracy through the use of more specific data (e.g., geographical location, historical trends). The same methodologies can be applied to other diseases, enabling better decision-making and more efficient healthcare system management.
+
+# References and Works Cited{-}
+1.	“Influenza Data Visualization.” Centers for Disease Control and Prevention, https://www.cdc.gov/flu-burden/php/data-vis/.
+2.	Putri, W.C.W.S., Muscatello, D.J., Stockwell, M.S., and Newall, A.T. "Economic Burden of Seasonal Influenza in the United States." Vaccine, vol. 36, no. 27, 22 June 2018, pp. 3960–3966. doi:10.1016/j.vaccine.2018.05.057.
+
+**Keywords**
+Analytics, American National Standards Institute (ANSI), Center for Disease Control (CDC), 	Clinical Data Interchange Standards Consortium (CDISC), Consolidated CDA (C-CDA), Current Procedural Terminology (CPT), data analysis, data preparation, data relationships, data sampling, data science, data sets, data queries, data visualization, Digital Imaging and Communications in Medicine (DICOM), Direct Standard, Family Educational Rights and Privacy Act (FERPA), Fast Healthcare Interoperability Resources (FHIR), General Data Protection Regulation (GDPR), Healthcare Common procedure Coding System (HCPCS), healthcare data, Health Level Seven International (HL7) healthcare information systems, Healthcare Cost and Utilization Project (HCUP), healthcare standards, healthcare utilization,  illness, influenza, International Classification of Disease (ICD-10-CM), Logical Observation Identifiers Names and Codes (LOINC), National Drug Code (NDC), population, National Institute of Health (NIH), National Library of Medicine (NLM), Prescription data exchange, Privacy and Security Standards, Protected Health Information (PHI) and Electronic (ePHI), RXNORM, Standards Development Organizations (SDOs), statistics, Systematize Nomenclature of Medicine (SNOMED), Transport standards, U.S. Census Bureau, United States Core Data for Interoperability (USCDI), U.S. Department of Commerce, U.S. Environmental Protection Agency, Health Insurance Portability and Accountability Act (HIPAA).
+
